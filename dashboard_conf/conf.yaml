@@ -2,9 +2,9 @@ authentication:
   expire_time: 3600
   secret: secret
   users:
-  - password: d5EIgHgiO9s61qV_ePn8Xw
+  - password: Tt0rNpI7W6MPKIiHgioXBg
     username: admin
-  - password: C0t9OAD5xewNG9938KO1Cg
+  - password: rkqpaqGlvSyxKNF8E7B1CA
     username: user
 conf:
   allow_list:

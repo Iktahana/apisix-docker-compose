@@ -1,6 +1,6 @@
 services:
   etcd:
-    image: bitnami/etcd:latest
+    image: bitnami/etcd:3.4.35
     container_name: etcd
     environment:
       - ALLOW_NONE_AUTHENTICATION=yes
@@ -13,7 +13,7 @@ services:
     restart: always
 
   apisix:
-    image: apache/apisix:latest
+    image: apache/apisix
     container_name: apisix
     volumes:
       - ./apisix_conf/config.yaml:/usr/local/apisix/conf/config.yaml
@@ -22,11 +22,11 @@ services:
     networks:
       - apisix-network
     ports:
-      - "80:80"
+      - "8085:80"
     restart: always
 
   dashboard:
-    image: apache/apisix-dashboard:latest
+    image: apache/apisix-dashboard
     container_name: apisix_dashboard
     volumes:
       - ./dashboard_conf/conf.yaml:/usr/local/apisix-dashboard/conf/conf.yaml
@@ -34,8 +34,8 @@ services:
       - apisix
     environment:
       - DASHBOARD_ADMIN_API=http://apisix:9180
-      - DASHBOARD_API_KEY=admin
-      - DASHBOARD_API_SECRET=admin
+#      - DASHBOARD_API_KEY=admin
+#      - DASHBOARD_API_SECRET=admin
     networks:
       - apisix-network
     ports:
@@ -45,11 +45,11 @@ services:
 
 volumes:
   etcd-data:
-    driver: local
-    driver_opts:
-      type: none
-      device: /mnt/data/etcd-data
-      o: bind
+#    driver: local
+#    driver_opts:
+#      type: none
+#      device: /mnt/data/etcd-data
+#      o: bind
 
 networks:
   apisix-network:
